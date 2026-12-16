@@ -1,3 +1,4 @@
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
@@ -20,8 +21,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-let confirmationResult;
-let recaptchaVerifier;
+let confirmationResult = null;
+let recaptchaVerifier = null;
 
 // Send OTP
 window.sendOTP = async function () {
@@ -29,7 +30,7 @@ window.sendOTP = async function () {
   const message = document.getElementById("message");
 
   if (!/^[0-9]{10}$/.test(phone)) {
-    alert("Enter valid 10 digit phone number");
+    message.innerText = "Enter valid 10 digit phone number";
     return;
   }
 
@@ -40,9 +41,13 @@ window.sendOTP = async function () {
       recaptchaVerifier = new RecaptchaVerifier(
         auth,
         "recaptcha-container",
-        {}
+        {
+          size: "normal"
+        }
       );
     }
+
+    await recaptchaVerifier.render();
 
     confirmationResult = await signInWithPhoneNumber(
       auth,
@@ -53,32 +58,36 @@ window.sendOTP = async function () {
     document.getElementById("otp-section").style.display = "block";
     message.innerText = "OTP sent successfully!";
   } catch (error) {
-    message.innerText = error.message;
     console.error(error);
+    message.innerText = error.code + ": " + error.message;
+
+    if (recaptchaVerifier) {
+      recaptchaVerifier.clear();
+      recaptchaVerifier = null;
+    }
   }
 };
 
 // Verify OTP
 window.verifyOTP = async function () {
   const otp = document.getElementById("otp").value.trim();
+  const message = document.getElementById("message");
 
   if (!confirmationResult) {
-    alert("First send OTP");
+    message.innerText = "First send OTP";
     return;
   }
 
   if (!/^[0-9]{6}$/.test(otp)) {
-    alert("Enter valid 6 digit OTP");
+    message.innerText = "Enter valid 6 digit OTP";
     return;
   }
 
   try {
     await confirmationResult.confirm(otp);
-
-    document.getElementById("message").innerText =
-      "Login successful!";
+    message.innerText = "Login successful!";
   } catch (error) {
-    document.getElementById("message").innerText =
-      "OTP verification failed: " + error.message;
+    message.innerText = error.code + ": " + error.message;
   }
 };
+    
