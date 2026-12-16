@@ -6,22 +6,27 @@ import {
   signInWithPhoneNumber
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+// Firebase Configuration
 const firebaseConfig = {
   apiKey: "AIzaSyD1YGDBYDvBthrGugWcby7bUwAP-xpSi7w",
   authDomain: "waste-recycling-marketpl-2c41d.firebaseapp.com",
-  projectId:  "waste-recycling-marketpl-2c41d",
+  projectId: "waste-recycling-marketpl-2c41d",
   storageBucket: "waste-recycling-marketpl-2c41d.firebasestorage.app",
   messagingSenderId: "648563643395",
-  appId: "1:648563643395:web:4a7ef7974f76109af8aa36",
+  appId: "1:648563643395:web:4a7ef7974f76109af8aa36"
 };
 
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 let confirmationResult;
+let recaptchaVerifier;
 
+// Send OTP
 window.sendOTP = async function () {
   const phone = document.getElementById("phone").value.trim();
+  const message = document.getElementById("message");
 
   if (!/^[0-9]{10}$/.test(phone)) {
     alert("Enter valid 10 digit phone number");
@@ -29,39 +34,51 @@ window.sendOTP = async function () {
   }
 
   try {
-    window.recaptchaVerifier = new RecaptchaVerifier(
-      auth,
-      "recaptcha-container",
-      {}
-    );
+    message.innerText = "Sending OTP...";
 
-    await window.recaptchaVerifier.render();
+    if (!recaptchaVerifier) {
+      recaptchaVerifier = new RecaptchaVerifier(
+        auth,
+        "recaptcha-container",
+        {}
+      );
+    }
 
     confirmationResult = await signInWithPhoneNumber(
       auth,
       "+91" + phone,
-      window.recaptchaVerifier
+      recaptchaVerifier
     );
 
     document.getElementById("otp-section").style.display = "block";
-    document.getElementById("message").innerText = "OTP sent successfully!";
+    message.innerText = "OTP sent successfully!";
   } catch (error) {
-    document.getElementById("message").innerText = error.message;
+    message.innerText = error.message;
+    console.error(error);
   }
 };
 
+// Verify OTP
 window.verifyOTP = async function () {
   const otp = document.getElementById("otp").value.trim();
 
-  if (!confirmationResult || !/^[0-9]{6}$/.test(otp)) {
-    alert("Enter valid OTP");
+  if (!confirmationResult) {
+    alert("First send OTP");
+    return;
+  }
+
+  if (!/^[0-9]{6}$/.test(otp)) {
+    alert("Enter valid 6 digit OTP");
     return;
   }
 
   try {
     await confirmationResult.confirm(otp);
-    document.getElementById("message").innerText = "Login successful!";
+
+    document.getElementById("message").innerText =
+      "Login successful!";
   } catch (error) {
-    document.getElementById("message").innerText = error.message;
+    document.getElementById("message").innerText =
+      "OTP verification failed: " + error.message;
   }
 };
