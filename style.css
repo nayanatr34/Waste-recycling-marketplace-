@@ -1,0 +1,77 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f1ff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-container {
+  background: white;
+  width: 100%;
+  max-width: 380px;
+  padding: 30px 22px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(80, 40, 130, 0.12);
+}
+
+h1 {
+  color: #7138c9;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+h2 {
+  color: #35234f;
+  margin-top: 35px;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #777;
+  margin-bottom: 18px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d9c8f5;
+  border-radius: 12px;
+  margin: 12px 0;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #7138c9;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #7138c9;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+button:active {
+  background: #54249f;
+}
+
+#message {
+  margin-top: 18px;
+}
