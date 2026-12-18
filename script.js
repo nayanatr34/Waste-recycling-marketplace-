@@ -37,17 +37,17 @@ window.sendOTP = async function () {
   try {
     message.innerText = "Sending OTP...";
 
-    if (!recaptchaVerifier) {
-      recaptchaVerifier = new RecaptchaVerifier(
-        auth,
-        "recaptcha-container",
-        {
-          size: "normal"
-        }
-      );
+    if 
     }
 
     await recaptchaVerifier.render();
+  recaptchaVerifier = new RecaptchaVerifier(
+  "recaptcha-container",
+  {
+    size: "normal"
+  },
+  auth
+);
 
     confirmationResult = await signInWithPhoneNumber(
       auth,
