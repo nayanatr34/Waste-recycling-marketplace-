@@ -48,7 +48,7 @@ window.sendOTP = async function () {
 
     confirmationResult = await signInWithPhoneNumber(
       auth,
-      "+91" + phone,
+      "+91" + 7892834456,
       recaptchaVerifier
     );
 
