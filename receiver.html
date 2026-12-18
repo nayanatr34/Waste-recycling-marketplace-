@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receiver - Waste Recycling</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1>♻ Receiver Page</h1>
+    <h2>Welcome Receiver!</h2>
+    <p>Manage Waste Collection</p>
+
+    <label>Receiver Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label>Phone Number</label>
+    <input type="tel" id="phone" placeholder="Enter phone number" maxlength="10">
+
+    <label>Collection Area</label>
+    <input type="text" id="area" placeholder="Enter your area">
+
+    <button onclick="saveReceiver()">Save Details</button>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    function saveReceiver() {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const area = document.getElementById("area").value.trim();
+
+      if (!name || !/^[0-9]{10}$/.test(phone) || !area) {
+        document.getElementById("message").innerText =
+          "Please enter valid details";
+        return;
+      }
+
+      document.getElementById("message").innerText =
+        "Details saved on this page. Database connection is not added yet.";
+    }
+  </script>
+</body>
+</html>
