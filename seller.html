@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller - Waste Recycling</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1>♻ Seller Page</h1>
+    <p>Sell Your Waste</p>
+
+    <label>Waste Type</label>
+    <select id="waste">
+      <option value="">Select Waste</option>
+      <option value="Plastic">Plastic</option>
+      <option value="Paper">Paper</option>
+      <option value="Iron">Iron</option>
+      <option value="Copper">Copper</option>
+    </select>
+
+    <label>Weight (KG)</label>
+    <input type="number" id="kg" placeholder="Enter KG">
+
+    <p>Price per KG: ₹<span id="rate">0</span></p>
+    <p>Total Amount: ₹<span id="total">0</span></p>
+
+    <button onclick="calculate()">Calculate Amount</button>
+  </div>
+
+  <script>
+    const rates = {
+      Plastic: 10,
+      Paper: 8,
+      Iron: 25,
+      Copper: 100
+    };
+
+    function calculate() {
+      const waste = document.getElementById("waste").value;
+      const kg = Number(document.getElementById("kg").value);
+
+      if (!waste || kg <= 0) {
+        alert("Select waste type and enter valid KG");
+        return;
+      }
+
+      document.getElementById("rate").innerText = rates[waste];
+      document.getElementById("total").innerText = rates[waste] * kg;
+    }
+  </script>
+</body>
+</html>
