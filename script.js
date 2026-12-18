@@ -17,14 +17,13 @@ const firebaseConfig = {
   appId: "1:648563643395:web:4a7ef7974f76109af8aa36"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 let confirmationResult = null;
 let recaptchaVerifier = null;
 
-// Send OTP
+// SEND REAL OTP
 window.sendOTP = async function () {
   const phone = document.getElementById("phone").value.trim();
   const message = document.getElementById("message");
@@ -37,17 +36,15 @@ window.sendOTP = async function () {
   try {
     message.innerText = "Sending OTP...";
 
-    if 
+    if (!recaptchaVerifier) {
+      recaptchaVerifier = new RecaptchaVerifier(
+        "recaptcha-container",
+        { size: "normal" },
+        auth
+      );
     }
 
     await recaptchaVerifier.render();
-  recaptchaVerifier = new RecaptchaVerifier(
-  "recaptcha-container",
-  {
-    size: "normal"
-  },
-  auth
-);
 
     confirmationResult = await signInWithPhoneNumber(
       auth,
@@ -56,7 +53,8 @@ window.sendOTP = async function () {
     );
 
     document.getElementById("otp-section").style.display = "block";
-    message.innerText = "OTP sent successfully!";
+    message.innerText = "OTP sent successfully! Check your SMS.";
+
   } catch (error) {
     console.error(error);
     message.innerText = error.code + ": " + error.message;
@@ -68,13 +66,13 @@ window.sendOTP = async function () {
   }
 };
 
-// Verify OTP
+// VERIFY OTP
 window.verifyOTP = async function () {
   const otp = document.getElementById("otp").value.trim();
   const message = document.getElementById("message");
 
   if (!confirmationResult) {
-    message.innerText = "First send OTP";
+    message.innerText = "Please send OTP first";
     return;
   }
 
@@ -84,10 +82,16 @@ window.verifyOTP = async function () {
   }
 
   try {
-    await confirmationResult.confirm(otp);window.location.href = "main.html";
+    message.innerText = "Verifying OTP...";
+
+    await confirmationResult.confirm(otp);
+
     message.innerText = "Login successful!";
+
+    window.location.href = "main.html";
+
   } catch (error) {
+    console.error(error);
     message.innerText = error.code + ": " + error.message;
   }
 };
-    
