@@ -84,7 +84,7 @@ window.verifyOTP = async function () {
   }
 
   try {
-    await confirmationResult.confirm(otp);
+    await confirmationResult.confirm(otp);window.location.href = "main.html";
     message.innerText = "Login successful!";
   } catch (error) {
     message.innerText = error.code + ": " + error.message;
